@@ -50,7 +50,7 @@ test('stages runtime files and placeholder configuration without copying local v
   const privateConfig = await readFile(join(result.stageRoot, 'Skins', 'GoogleCalendar', '@Resources', 'Private.inc'), 'utf8');
   const profileConfig = await readFile(join(result.stageRoot, 'Skins', 'GoogleCalendar', '@Resources', 'ChromeProfile.inc'), 'utf8');
   const manifest = await readFile(join(result.stageRoot, 'RMSKIN.ini'), 'utf8');
-  assert.equal(await readFile(join(result.stageRoot,'Skins','GoogleCalendar','@Resources','CalendarBridge.ini'),'utf8'),'[Variables]\nRequest=\n');
+  await assert.rejects(readFile(join(result.stageRoot,'Skins','GoogleCalendar','@Resources','CalendarBridge.ini'),'utf8'), { code: 'ENOENT' });
 
   assert.equal(result.stageRoot, outputDir);
   assert.deepEqual(result.copiedFiles, ['GoogleCalendar.ini', '@Resources/calendar.html', '@Resources/vendor/ical.js']);

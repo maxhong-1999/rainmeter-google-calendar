@@ -53,6 +53,10 @@ Version 1.3.1 includes `calendar-week-focus.mjs` in the runtime allowlist and in
 
 Version 1.2.0 includes the PowerShell/C# hot-corner controller and its default settings. The `VariableFiles` value must also contain `GoogleCalendar\@Resources\CalendarPeek.ini`. Its settings must remain in `[Variables]`: Rainmeter's [installer](https://github.com/rainmeter/rainmeter/blob/master/Library/DialogInstall.cpp) preserves only matching keys in this section. The local `CalendarPeek.state` recovery file must never be packaged. No AutoHotkey installation or third-party executable is required.
 
+## Read-only 1.3.2 verification
+
+The current runtime and package exclude the editor and OAuth bridge. Verify connection and download error callbacks, complete-file validation, bounded retry, cached events after an offline restart, and account-specific Chrome launch. The cache contains calendar data and stays local. Historical 1.4.x and 1.5.x archives are unchanged. (현재 실행 파일과 설치 패키지는 편집기와 OAuth 실행기를 포함하지 않습니다. 연결 실패 처리, 파일 검사, 재시도, 오프라인 재시작 후 일정 표시, 계정별 Chrome 열기를 확인하세요. 일정 캐시는 로컬에만 보관되며 과거 설치 파일은 그대로 둡니다.)
+
 ## 5. Publish the GitHub Release
 
 For 1.4.0 include the editor module and native bridge, and generate an empty CalendarBridge.ini only from its tracked example. Never package responses, local requests, OAuth client files or connection tokens. Verify holiday/guest protection, failed calendar changes, and successful writes followed by read failures with isolated fixtures. Real authentication requires a desktop OAuth client and browser consent. (1.4.0은 편집 모듈과 실행기를 포함하고 요청 파일은 예시에서 빈 상태로 생성합니다. 실제 요청·응답과 계정 자료는 배포하지 않습니다. 권한 보호·달력 선택 실패·쓰기 후 조회 실패는 예시로 검사하며, 실제 인증은 사용자 설정과 로그인이 필요합니다.)

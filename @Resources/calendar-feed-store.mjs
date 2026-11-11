@@ -21,10 +21,18 @@ export function visibleEventsForDay(eventsByDay, date, limit = 2) {
   return (eventsByDay.get(date) || []).slice(0, limit);
 }
 
-export function createCalendarFeedStore(feeds, parseCalendar) {
+export function createCalendarFeedStore(feeds, parseCalendar, { storage = null, cacheNamespace = 'rainmeter-calendar-readonly-v1' } = {}) {
   const lastSuccessfulTexts = new Map();
   const readFailures = new Set();
   const transportFailures = new Set();
+  const generations = new Map();
+  const pendingStoredTexts = new Map();
+  for (const feed of feeds) {
+    try {
+      const text = storage?.getItem(cacheNamespace + ':' + feed.source);
+      if (typeof text === 'string' && text.length <= 5 * 1024 * 1024) pendingStoredTexts.set(feed.source, text);
+    } catch {}
+  }
 
   function currentFailures() {
     return new Set([...readFailures, ...transportFailures]);
@@ -32,6 +40,13 @@ export function createCalendarFeedStore(feeds, parseCalendar) {
 
   function snapshot(year, monthIndex, zone = 'Asia/Seoul') {
     const sourceMaps = [];
+    for (const [source, text] of pendingStoredTexts) {
+      if (!lastSuccessfulTexts.has(source)) {
+        try { parseCalendar(text, year, monthIndex, zone); lastSuccessfulTexts.set(source, text); }
+        catch { readFailures.add(source); }
+      }
+      pendingStoredTexts.delete(source);
+    }
     for (const feed of feeds) {
       const text = lastSuccessfulTexts.get(feed.source);
       if (!text) continue;
@@ -55,14 +70,19 @@ export function createCalendarFeedStore(feeds, parseCalendar) {
   }
 
   async function reloadMonth(year, monthIndex, loadText, zone = 'Asia/Seoul') {
+    snapshot(year, monthIndex, zone); // Restore validated last-known-good data before any read fails.
     await Promise.all(feeds.map(async feed => {
+      const generation = (generations.get(feed.source) || 0) + 1;
+      generations.set(feed.source, generation);
       try {
         const text = await loadText(feed);
         parseCalendar(text, year, monthIndex, zone);
+        if (generations.get(feed.source) !== generation) return;
         lastSuccessfulTexts.set(feed.source, text);
+        try { storage?.setItem(cacheNamespace + ':' + feed.source, text); } catch {}
         readFailures.delete(feed.source);
       } catch {
-        readFailures.add(feed.source);
+        if (generations.get(feed.source) === generation) readFailures.add(feed.source);
       }
     }));
     return snapshot(year, monthIndex, zone);

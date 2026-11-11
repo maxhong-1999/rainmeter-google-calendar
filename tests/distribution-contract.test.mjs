@@ -68,16 +68,16 @@ test('release allowlist contains only runtime skin files', async () => {
     '@Resources/CalendarPeek.cs',
     '@Resources/CalendarPeek.ps1',
     '@Resources/CalendarPeek.ini',
-    '@Resources/CalendarBridge.ps1',
     '@Resources/calendar-events.mjs',
     '@Resources/calendar-feed-store.mjs',
+    '@Resources/calendar-feed-loader.mjs',
+    '@Resources/calendar-feed-retry.mjs',
     '@Resources/calendar-host.mjs',
     '@Resources/calendar-color-picker.mjs',
     '@Resources/calendar-model.mjs',
     '@Resources/calendar-theme-ui.mjs',
     '@Resources/calendar-theme.mjs',
     '@Resources/calendar-week-focus.mjs',
-    '@Resources/calendar-editor.mjs',
     '@Resources/calendar.css',
     '@Resources/calendar.html',
     '@Resources/calendar.js',
@@ -119,7 +119,7 @@ test('GitHub Actions verifies the project on Windows for pushes and pull request
 });
 
 test('bundled installer preserves local configuration and loads the calendar skin', async () => {
-  const archive = fileURLToPath(new URL('../releases/GoogleCalendar_1.5.1.rmskin', import.meta.url));
+  const archive = fileURLToPath(new URL('../releases/GoogleCalendar_1.3.2.rmskin', import.meta.url));
   const bytes = await readFile(archive);
   // Rainmeter's PackageFooter: little-endian int64 ZIP size, one flag byte, "RMSKIN\0".
   const footer = bytes.subarray(-16);
@@ -138,12 +138,15 @@ test('bundled installer preserves local configuration and loads the calendar ski
     ]);
     const manifest = await readFile(join(extractionDir, 'RMSKIN.ini'), 'utf8');
 
-    assert.match(manifest, /^Version=1\.5\.1$/m);
+    assert.match(manifest, /^Version=1\.3\.2$/m);
     assert.match(manifest, /^LoadType=Skin$/m);
     assert.match(manifest, /^Load=GoogleCalendar\\GoogleCalendar\.ini$/m);
     assert.match(manifest, /^VariableFiles=GoogleCalendar\\@Resources\\Private\.inc\|GoogleCalendar\\@Resources\\ChromeProfile\.inc\|GoogleCalendar\\@Resources\\CalendarPeek\.ini$/m);
     const peekConfig = await readFile(join(extractionDir, 'Skins', 'GoogleCalendar', '@Resources', 'CalendarPeek.ini'), 'utf8');
     assert.match(peekConfig, /^\[Variables\]\r?$/m, 'Rainmeter preserves only the Variables section during upgrades');
+    for (const retired of ['calendar-editor.mjs', 'CalendarBridge.ps1', 'CalendarBridge.ini']) {
+      await assert.rejects(readFile(join(extractionDir, 'Skins', 'GoogleCalendar', '@Resources', retired)), { code: 'ENOENT' });
+    }
     const runtimeFiles = JSON.parse(await readProjectFile('rmskin-files.json'));
     for (const file of runtimeFiles) {
       const packaged = await readFile(join(extractionDir, 'Skins', 'GoogleCalendar', file), 'utf8');

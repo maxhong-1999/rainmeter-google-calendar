@@ -20,20 +20,19 @@ If YourPicker is missing, clicking the eyedropper inside the color popup shows i
 
 ## Install from a release
 
-1. Download [GoogleCalendar_1.5.1.rmskin](releases/GoogleCalendar_1.5.1.rmskin) using the download button on the repository file page.
+1. Download [GoogleCalendar_1.3.2.rmskin](releases/GoogleCalendar_1.3.2.rmskin) using the download button on the repository file page.
 2. Double-click the downloaded file, confirm the Rainmeter installer, and select **Install**.
 3. Open `Documents\Rainmeter\Skins\GoogleCalendar\@Resources`.
 4. Edit `Private.inc` and `ChromeProfile.inc` as described below, then refresh `GoogleCalendar` in Rainmeter.
 
-The installer contains placeholder configuration only. It never contains another user's calendar, email address, or Chrome profile.
+The installer contains placeholder configuration only. It preserves existing local settings on downgrade; back up the skin first. (다운그레이드 시에도 로컬 설정을 보존합니다. 먼저 스킨을 백업하세요.) It never contains another user's calendar, email address, or Chrome profile.
 
-Version 1.5.1 centers the add-event plus icon inside its circle. (1.5.1은 일정 추가 버튼의 ＋를 원의 중앙에 맞춥니다.) The calendar supports editing to the existing Google event creation and deletion. Open an event and choose 일정 수정 to change its title, dates, times or all-day status. Recurring edits apply to the selected occurrence only. Account authorization is required; clear fonts, adaptive weeks and corner access remain available. (기존 추가·삭제와 함께 일정 카드의 수정 버튼으로 제목·날짜·시간·종일 여부를 바꿉니다. 반복 일정은 선택한 회차만 수정합니다. 최초 계정 연결이 필요하며 또렷한 글꼴·적응형 주 확장·모서리 호출을 유지합니다.)
+Version 1.3.2 restores the read-only calendar with stronger refresh recovery. It does not load the editor or request Google API write access. Create, edit and delete events in Google Calendar using the double-click shortcut. The previous 1.4.x and 1.5.x installers remain historical editing versions. (1.3.2는 읽기 전용 달력으로 되돌리고 갱신 복구를 보강한 버전입니다. 편집기와 구글 API 쓰기 권한을 사용하지 않습니다. 일정 변경은 더블클릭으로 연 구글 캘린더에서 하세요. 이전 1.4.x와 1.5.x 설치 파일은 편집 기능이 있는 과거 버전입니다.)
 
 v1.1.1 includes the updated today outline, HEX/RGB editing, the screen eyedropper and color-reading fix, plus missing-plugin guidance with an official installation-page link. Screen sampling requires the separately installed YourPicker plugin; it is not bundled. Upgrades preserve the existing calendar/account configuration through `VariableFiles`.
 
 ## Install from source
 
-Also copy CalendarBridge.ini.example to CalendarBridge.ini for the local request channel. The installer generates this empty file automatically. (소스로 설치할 때는 빈 연동 요청 예시도 복사합니다. 설치 파일에서는 자동 생성합니다.)
 
 1. Copy this project folder to `Documents\Rainmeter\Skins\GoogleCalendar`.
 2. Copy `@Resources\Private.inc.example` to `@Resources\Private.inc`.
@@ -60,7 +59,7 @@ Edit `@Resources/CalendarPeek.ini`, then refresh the skin:
 
 The controller uses built-in Windows PowerShell 5.1 and .NET; AutoHotkey is not required. RunCommand starts it hidden and terminates it when the skin is refreshed, unloaded, or Rainmeter exits. It does not register global hotkeys or change machine-wide execution policy. Organizational policies may prevent it from starting; in that case disable `Enabled` to keep the existing desktop calendar. Its diagnostic appears in the `MeasureCalendarPeek` measure.
 
-Install the same 1.5.1 `.rmskin` on other devices. Upgrades preserve personal calendar/account configuration and `CalendarPeek.ini`; keep the installer's skin backup option enabled at its default. New devices still require their own calendar setup and WebView2 plugin. `CalendarPeek.state` is a local recovery file for the desktop position and is never distributed.
+Install the same 1.3.2 `.rmskin` on other devices. Upgrades preserve personal calendar/account configuration and `CalendarPeek.ini`; keep the installer's skin backup option enabled at its default. New devices still require their own calendar setup and WebView2 plugin. `CalendarPeek.state` is a local recovery file for the desktop position and is never distributed.
 
 ## Configure your calendar
 
@@ -90,7 +89,7 @@ Set `ChromePath` only if Chrome is installed elsewhere. Double-click the calenda
 
 ## Use the calendar
 
-- Select **＋** or right-click a date to create an event. Connect your account once using the [setup guide](docs/GOOGLE_CONNECTION.ko.md). Select an event to view it and confirm deletion; recurring events delete only the selected occurrence. Holidays and events with guests remain read-only. (＋ 또는 날짜 오른쪽 클릭으로 일정을 추가합니다. 최초 계정 연결 후 사용할 수 있으며 반복 일정은 선택한 회차만 삭제합니다. 공휴일과 참석자가 있는 일정은 읽기 전용입니다.)
+- This skin only displays events. Double-click the calendar to manage them in Google Calendar. No OAuth setup or reconnection is needed for the read-only feed. (이 스킨은 일정 조회만 합니다. 일정 변경은 더블클릭으로 연 구글 캘린더에서 하세요. 읽기 전용 피드는 OAuth 설정이나 재연결이 필요하지 않습니다.)
 
 - Hover any date for 80 ms to expand its entire horizontal week row. Other weeks show dates only; moving outside restores the normal layout after 140 ms. The height transition lasts 220 ms without changing the 600 x 420 window. (날짜 위에 마우스를 80밀리초 두면 해당 주의 가로줄 전체가 펼쳐지고 다른 주는 날짜만 표시합니다. 밖으로 이동하면 140밀리초 뒤 복귀하며, 220밀리초 동안 높이가 전환됩니다. 창 크기는 유지됩니다.)
 - Expanded days show every event's full title and time in Korea Standard Time, or an all-day label. Scroll inside a date to read additional events. Keyboard users can Tab into the dates and move with arrow keys; reduced-motion preferences disable transitions. (펼친 날짜에서는 모든 일정의 제목과 한국 시간 또는 종일 표시를 볼 수 있습니다. 일정이 많으면 날짜 안에서 스크롤합니다. 탭과 방향키로도 선택할 수 있으며, 움직임 줄이기 설정을 따릅니다.)
@@ -99,7 +98,7 @@ Set `ChromePath` only if Chrome is installed elsewhere. Double-click the calenda
 - Select **Today** to return to the current month.
 - Select the gear icon to set the shared background color, foreground color, and glass opacity. Settings are stored locally in the calendar surface.
 - Select a color swatch to open the palette. Use the eyedropper inside this popup to pick a screen color: the R/G/B inputs fill automatically and the selected theme color updates immediately. You can also edit R/G/B (0–255) directly. Press `Esc` during screen picking to cancel without changing the theme.
-- The skin refreshes both feeds every 10 minutes, including every hour on the hour. It keeps the last readable data if a refresh fails.
+- The skin refreshes both feeds every 10 minutes, including every hour on the hour. Failed downloads retry after 15 seconds with backoff up to 5 minutes. Validated events stay visible during an outage and are cached locally across skin reloads. Incomplete local downloads are read again before replacing the cache. Internet access is still needed for new updates. (10분마다 갱신하며 실패하면 15초부터 최대 5분 간격으로 다시 시도합니다. 마지막 정상 일정은 로컬에 보관해 새로고침 후에도 표시하고, 불완전한 파일은 다시 읽습니다. 새 일정을 받으려면 인터넷 연결이 필요합니다.)
 - Double-click empty calendar space to open Google Calendar in the configured Chrome profile. Buttons and event links keep their normal click behavior.
 
 ## Troubleshooting
