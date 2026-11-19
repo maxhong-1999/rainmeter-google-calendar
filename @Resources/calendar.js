@@ -207,6 +207,29 @@ async function loadFeedText(feed) {
 previousButton.addEventListener('click', () => updateMonth(-1));
 todayButton.addEventListener('click', goToToday);
 nextButton.addEventListener('click', () => updateMonth(1));
+// Scroll over the calendar to navigate months without intercepting its controls.
+let monthWheelDelta = 0;
+let lastMonthWheelAt = -Infinity;
+document.querySelector('.calendar-shell').addEventListener('wheel', (event) => {
+  const target = event.target;
+  if (event.defaultPrevented || event.ctrlKey || event.shiftKey ||
+      themeSettingsPanel.contains(target) || !event.deltaY ||
+      Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+
+  const details = target.closest?.('.day-details');
+  if (details && details.scrollHeight > details.clientHeight + 1) return;
+
+  event.preventDefault();
+  const pixels = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 120 : 1);
+  const now = event.timeStamp;
+  if (now - lastMonthWheelAt > 220 || monthWheelDelta * pixels < 0) monthWheelDelta = 0;
+  lastMonthWheelAt = now;
+  monthWheelDelta += pixels;
+  if (Math.abs(monthWheelDelta) < 40) return;
+  const direction = Math.sign(monthWheelDelta);
+  monthWheelDelta = 0;
+  updateMonth(direction);
+}, { passive: false });
 document.addEventListener('dblclick', (event) => {
   if (themeSettingsPanel.contains(event.target)) return;
   if (!shouldOpenGoogleCalendar(event.target)) return;
