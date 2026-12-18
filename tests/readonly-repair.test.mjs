@@ -21,7 +21,7 @@ test('read-only active files contain no editor or authorization bridge',()=>{
  assert.match(ini,/OnConnectErrorAction=.*markCalendarFeedError\('holidays'\)/);
  assert.match(ini,/calendar\/r\?authuser=#GoogleAccount#/);
  assert.doesNotMatch(ini,/calendar\/u\/0/);
- assert.match(html,/calendar\.js\?v=1\.3\.2/);
+ assert.match(html,/calendar\.js\?v=1\.3\.3/);
 });
 
 test('a restart while offline preserves validated events from both feeds',async()=>{

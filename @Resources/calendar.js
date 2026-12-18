@@ -1,5 +1,5 @@
 import { eventsForMonth } from './calendar-events.mjs';
-import { createCalendarFeedStore } from './calendar-feed-store.mjs?v=1.3.2';
+import { createCalendarFeedStore } from './calendar-feed-store.mjs?v=1.3.3';
 import {
   buildMonthMatrix,
   formatMonthLabel,
@@ -11,9 +11,9 @@ import {
 import { openGoogleCalendar, shouldOpenGoogleCalendar } from './calendar-host.mjs';
 import { createThemeSettingsController } from './calendar-theme-ui.mjs';
 import { createColorPicker } from './calendar-color-picker.mjs';
-import { loadCalendarFeedText } from './calendar-feed-loader.mjs?v=1.3.2';
-import { createFeedRetryController } from './calendar-feed-retry.mjs?v=1.3.2';
-import { createWeekFocusController, formatEventTime } from './calendar-week-focus.mjs?v=1.3.2';
+import { loadCalendarFeedText } from './calendar-feed-loader.mjs?v=1.3.3';
+import { createFeedRetryController } from './calendar-feed-retry.mjs?v=1.3.3';
+import { createWeekFocusController, formatEventTime } from './calendar-week-focus.mjs?v=1.3.3';
 
 const CALENDAR_FEEDS = [
   { source: 'personal', path: '../DownloadFile/personal.ics' },

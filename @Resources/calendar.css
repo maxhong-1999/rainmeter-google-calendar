@@ -463,3 +463,90 @@ html[data-sync="error"] #sync-state { color: rgb(var(--theme-foreground-rgb) / .
   .nav-button, .today-button, .settings-button, .theme-reset { transition: none; }
   .calendar-grid, .day-events, .day-details { transition: none; }
 }
+
+/* Desktop-widget styling: keep user-selected theme colors and the 600 x 420 host. */
+:root {
+  --widget-rim: rgb(255 255 255 / .43);
+  --widget-control: rgb(var(--theme-foreground-rgb) / .10);
+  --widget-rule: rgb(var(--theme-foreground-rgb) / .13);
+  --widget-sunday: color-mix(in srgb, var(--text) 28%, #c42b36);
+  --widget-saturday: color-mix(in srgb, var(--text) 24%, #2459ce);
+  --widget-today: #bd2832;
+  --widget-event-surface: rgb(var(--settings-surface-rgb) / .54);
+  --widget-personal: #a254ce;
+}
+body {
+  font-family: "Pretendard Variable", "Pretendard", "Segoe UI", "Malgun Gothic", sans-serif;
+  -webkit-font-smoothing: auto;
+}
+.calendar-shell {
+  padding: 16px;
+  background: rgb(var(--theme-background-rgb) / var(--theme-background-opacity));
+  box-shadow: inset 0 0 0 1px var(--widget-rim);
+}
+.calendar-header {
+  grid-template-columns: minmax(0, 1fr) 32px 44px 32px 32px;
+  gap: 7px;
+  height: 42px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--widget-rule);
+}
+.month-heading { grid-column: 1; grid-row: 1; text-align: left; }
+#previous-month { grid-column: 2; grid-row: 1; }
+#today-button { grid-column: 3; grid-row: 1; }
+#theme-settings-button { grid-column: 4; grid-row: 1; }
+#next-month { grid-column: 5; grid-row: 1; }
+h1 { text-align: left; font-size: 20px; font-weight: 600; letter-spacing: -.025em; line-height: 24px; }
+.nav-button, .settings-button, .today-button {
+  border: 0;
+  background: var(--widget-control);
+  font-weight: 600;
+}
+.nav-button, .settings-button { width: 32px; height: 32px; }
+.today-button { width: 44px; height: 28px; }
+.nav-button:hover, .today-button:hover, .settings-button:hover {
+  background: rgb(var(--theme-foreground-rgb) / .18);
+}
+.settings-icon::before, .settings-icon::after { background: rgb(var(--settings-surface-rgb)); }
+.calendar-content { margin-top: 7px; }
+.weekday-row { height: 20px; color: var(--muted); font-size: 11px; font-weight: 600; column-gap: 1px; }
+.day { padding: 1px 4px; }
+.day-number { width: 23px; height: 22px; font-size: 13px; font-weight: 600; }
+.day.today .day-number {
+  width: 22px;
+  height: 22px;
+  color: white;
+  background: var(--widget-today);
+  box-shadow: none;
+}
+.weekday-row span:first-child,
+.day:nth-child(7n + 1):not(.today) .day-number { color: var(--widget-sunday); }
+.weekday-row span:last-child,
+.day:nth-child(7n):not(.today) .day-number { color: var(--widget-saturday); }
+.day.outside-month { opacity: .62; }
+.event, .event-detail {
+  border-inline-start: 2px solid var(--widget-personal);
+  background: var(--event);
+  box-shadow: none;
+  text-align: left;
+  text-shadow: none;
+}
+.event {
+  display: block;
+  height: 13px;
+  padding-inline: 4px 3px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 13px;
+}
+.event-personal {
+  background: color-mix(in srgb, var(--widget-event-surface) 85%, #c99fe1);
+}
+.event-holidays {
+  border-inline-start-color: #a46e17;
+  background: color-mix(in srgb, var(--widget-event-surface) 88%, #e9c783);
+}
+.day-details { inset-block-start: 25px; }
+.event-detail-title { font-weight: 600; }
+h1, .weekday-row, .day-number, .nav-button, .today-button, .settings-button { text-shadow: none; }

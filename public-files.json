@@ -83,5 +83,6 @@
   "tests/privacy-contract.test.mjs",
   "tests/rainmeter-integration.test.mjs",
   "tests/readonly-repair.test.mjs",
-  "releases/GoogleCalendar_1.3.2.rmskin"
+  "releases/GoogleCalendar_1.3.2.rmskin",
+  "releases/GoogleCalendar_1.3.3.rmskin"
 ]

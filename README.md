@@ -20,14 +20,14 @@ If YourPicker is missing, clicking the eyedropper inside the color popup shows i
 
 ## Install from a release
 
-1. Download [GoogleCalendar_1.3.2.rmskin](releases/GoogleCalendar_1.3.2.rmskin) using the download button on the repository file page.
+1. Download [GoogleCalendar_1.3.3.rmskin](releases/GoogleCalendar_1.3.3.rmskin) using the download button on the repository file page.
 2. Double-click the downloaded file, confirm the Rainmeter installer, and select **Install**.
 3. Open `Documents\Rainmeter\Skins\GoogleCalendar\@Resources`.
 4. Edit `Private.inc` and `ChromeProfile.inc` as described below, then refresh `GoogleCalendar` in Rainmeter.
 
 The installer contains placeholder configuration only. It preserves existing local settings on downgrade; back up the skin first. (다운그레이드 시에도 로컬 설정을 보존합니다. 먼저 스킨을 백업하세요.) It never contains another user's calendar, email address, or Chrome profile.
 
-Version 1.3.2 restores the read-only calendar with stronger refresh recovery. It does not load the editor or request Google API write access. Create, edit and delete events in Google Calendar using the double-click shortcut. The previous 1.4.x and 1.5.x installers remain historical editing versions. (1.3.2는 읽기 전용 달력으로 되돌리고 갱신 복구를 보강한 버전입니다. 편집기와 구글 API 쓰기 권한을 사용하지 않습니다. 일정 변경은 더블클릭으로 연 구글 캘린더에서 하세요. 이전 1.4.x와 1.5.x 설치 파일은 편집 기능이 있는 과거 버전입니다.)
+Version 1.3.3 keeps the read-only calendar and updates the desktop styling. Version 1.3.2 restores the read-only calendar with stronger refresh recovery. It does not load the editor or request Google API write access. Create, edit and delete events in Google Calendar using the double-click shortcut. The previous 1.4.x and 1.5.x installers remain historical editing versions. (1.3.2는 읽기 전용 달력으로 되돌리고 갱신 복구를 보강한 버전입니다. 편집기와 구글 API 쓰기 권한을 사용하지 않습니다. 일정 변경은 더블클릭으로 연 구글 캘린더에서 하세요. 이전 1.4.x와 1.5.x 설치 파일은 편집 기능이 있는 과거 버전입니다.)
 
 v1.1.1 includes the updated today outline, HEX/RGB editing, the screen eyedropper and color-reading fix, plus missing-plugin guidance with an official installation-page link. Screen sampling requires the separately installed YourPicker plugin; it is not bundled. Upgrades preserve the existing calendar/account configuration through `VariableFiles`.
 
@@ -59,7 +59,7 @@ Edit `@Resources/CalendarPeek.ini`, then refresh the skin:
 
 The controller uses built-in Windows PowerShell 5.1 and .NET; AutoHotkey is not required. RunCommand starts it hidden and terminates it when the skin is refreshed, unloaded, or Rainmeter exits. It does not register global hotkeys or change machine-wide execution policy. Organizational policies may prevent it from starting; in that case disable `Enabled` to keep the existing desktop calendar. Its diagnostic appears in the `MeasureCalendarPeek` measure.
 
-Install the same 1.3.2 `.rmskin` on other devices. Upgrades preserve personal calendar/account configuration and `CalendarPeek.ini`; keep the installer's skin backup option enabled at its default. New devices still require their own calendar setup and WebView2 plugin. `CalendarPeek.state` is a local recovery file for the desktop position and is never distributed.
+Install the same 1.3.3 `.rmskin` on other devices. Upgrades preserve personal calendar/account configuration and `CalendarPeek.ini`; keep the installer's skin backup option enabled at its default. New devices still require their own calendar setup and WebView2 plugin. `CalendarPeek.state` is a local recovery file for the desktop position and is never distributed.
 
 ## Configure your calendar
 
